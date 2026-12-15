@@ -1,4 +1,4 @@
-FROM registry.access.redhat.com/ubi9/ruby-33@sha256:57cf6cb1edb9f450f60d6612ce7869fc34e68328f98dff88cd5194dbbda5ce1a AS base
+FROM registry.access.redhat.com/ubi9/ruby-33@sha256:ee502df7ab82931fd4c5ba16b918ab7c72ad87f41e89c72a30d1deef962170e8 AS base
 # keep in sync with fluentd in Gemfile
 LABEL konflux.additional-tags="1.16.1"
 COPY LICENSE /licenses/LICENSE
