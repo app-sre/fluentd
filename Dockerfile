@@ -23,5 +23,7 @@ RUN dnf install -y hostname && dnf clean all
 RUN mkdir -p /fluentd/log /fluentd/etc /fluentd/plugins \
     && cp /opt/app-root/src/fluent/fluent.conf /fluentd/etc/fluent.conf \
     && chown -R 1001:0 /fluentd
+COPY --chmod=0755 entrypoint.sh /usr/local/bin/entrypoint.sh
 USER 1001
+ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
 CMD ["bundle", "exec", "fluentd", "-c", "/fluentd/etc/fluent.conf"]
